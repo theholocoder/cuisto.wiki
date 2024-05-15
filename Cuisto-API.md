@@ -1,3 +1,7 @@
+> *Take it with a grain of salt!*
+>
+> Please note that `cuisto` is still under active development, the API may not be stable and even if I try to keep the changes as little breaking as possible, some breaking changes may still happen.
+
 Cuisto comes with useful classes and function that can help you write your recipes.
 
 ## Contents
