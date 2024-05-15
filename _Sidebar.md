@@ -1,12 +1,11 @@
-🍚 [[Home]]
-
-🍝 [[Getting started]]
-
-🍳 [[Install a recipe]]
+### 🍚 [[Home]]
+### 🍝 [[Getting started]]
+### 🍳 [[Install a recipe]]
 
 
 ***
 
-🍔 [[Create your own recipe]]
+So, you want to bake?
 
-🍱 [[Cuisto API]]
+### 🍔 [[Create your own recipe]]
+### 🍱 [[Cuisto API]]
