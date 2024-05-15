@@ -13,7 +13,6 @@ Cuisto comes with useful classes and function that can help you write your recip
     - [Create a Docker compose configuration file](#create-a-docker-compose-configuration-file)
     - [Read existing file configuration](#read-existing-file-configuration)
     - [Add a service](#add-a-service)
-    - [Add a volume](#add-a-volume)
 
 
 ## Command
@@ -131,7 +130,77 @@ export default async function({ vfs }) {
 
 ### Add a service
 
-### Add a volume
+The method `addServices()` will add the provided services configurations to the docker-compose file. This method does not override any content unless a service with the exact same name already exists. It takes the services definition as a parameter, which is of type `ComposeServices`:
+
+```typescript
+type ComposeServices = {
+    [name: string]: {
+        image: string;
+        ports?: string[];
+        volumes?: string[];
+        environment?: {
+            [name: string]: string;
+        };
+        profiles?: string[];
+        networks?: string[];
+        depends_on?: string[];
+        extends?: {
+            service: string;
+            file: string;
+        };
+    };
+}
+```
+
+Example:
+
+```js
+import { DockerCompose } from '@lazybobcat/cuisto-api';
+
+export default async function({ vfs, properties }) {
+    const database_image = 'mariadb:11.3.2'; // This could change depending on the architecture/user inputs.
+    const compose = new DockerCompose(vfs, 'docker-compose.yaml');
+    config.addService({
+        'php': {
+            'build': `./docker/php`,
+            'profiles': [
+                'dev',
+                'prod',
+            ],
+            'environment': {
+                'DATABASE_HOST': 'database:${DATABASE_LISTEN_PORT}',
+                'DATABASE_DB': '${DATABASE_DB}',
+                'DATABASE_USER': '${DATABASE_USER}',
+                'DATABASE_PASSWORD': '${DATABASE_PASSWORD}',
+            },
+            'volumes': [
+                `./src:/app`,
+            ],
+            'working_dir': '/app',
+        },
+        'database': {
+            'image': database_image,
+            'profiles': [
+                'dev',
+                'prod',
+            ],
+            'environment': {
+                'MARIADB_ROOT_PASSWORD': '${DATABASE_ROOT_PASSWORD}',
+                'MARIADB_DATABASE': '${DATABASE_DB}',
+                'MARIADB_USER': '${DATABASE_USER}',
+                'MARIADB_PASSWORD': '${DATABASE_PASSWORD}',
+            },
+            'volumes': [
+                './var/mysql:/var/lib/mysql'
+            ],
+            'ports': [
+                '${properties.hostDBPort}:3306', // we can use the user input to define our sevice
+            ]
+        },
+    });
+}
+```
+
 
 ## Dotenv
 
