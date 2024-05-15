@@ -1,5 +1,3 @@
-*/!\ Please note that `cuisto` is still under active development, the API may not be stable and even if I try to keep the changes as little breaking as possible, some breaking changes may still happen.*
-
 ## Contents
 
 1. [Initialize the recipe boilerplate code](#initialize-the-recipe-boilerplate-code)
