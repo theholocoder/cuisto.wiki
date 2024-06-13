@@ -68,8 +68,8 @@ export default async function() {
     // "stdout" will contain "Hello, world!"
 
     const {stdout} = await execa`npm run build`;
-	// Print command's output
-	console.log(stdout);
+    // Print command's output
+    console.log(stdout);
 }
 ```
 
@@ -305,7 +305,7 @@ import { FileGenerator } from '@lazybobcat/cuisto-api';
 export default async function({ vfs, recipePath, properties }) {
     const applicationName = properties.applicationName || 'my-app';
     const fg = new FileGenerator(vfs);
-    // 
+    // generate the files from the templates/ directory at the root of project
     fg.generateFiles(`${recipePath}/templates`, vfs.root, {
         applicationName,
         someVariable: 'some value',
@@ -369,9 +369,9 @@ bootstrapApplication(App, {
     providers: [
         provideHttpClient(),
         <% if (enableXYZfeature) { %>
-    	// this code will only be generated if "enableXYZfeature" is true
-  		provideXYZ();
-		<% } %>
+        // this code will only be generated if "enableXYZfeature" is true
+        provideXYZ();
+        <% } %>
     ]
 });
 ```
