@@ -4,6 +4,9 @@
 
 Cuisto comes with useful classes and function that can help you write your recipes.
 
+
+## Contents
+
 - [Execute shell commands and scripts with Execa](#execute-shell-commands-and-scripts-with-execa)
 - [DockerCompose](#dockercompose)
   * [Create a Docker compose configuration file](#create-a-docker-compose-configuration-file)
