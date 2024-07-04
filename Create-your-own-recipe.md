@@ -5,7 +5,8 @@
     - [The default function](#the-default-function)
     - [The preInstall function](#the-preinstall-function)
     - [The postInstall function](#the-postinstall-function)
-3. [Test run your recipe](#test-run-your-recipe)
+3. [Recipe metadata](#recipe-metadata)
+4. [Test run your recipe](#test-run-your-recipe)
 
 
 ## Initialize the recipe boilerplate code
@@ -136,7 +137,7 @@ Example:
         "pet": {
             "type": "choice",
             "multiple": false,
-            "default": "cat,
+            "default": "cat",
             "description": "What's your favorite kind of pet?",
             "choices": [
                 {
