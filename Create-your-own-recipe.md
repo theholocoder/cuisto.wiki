@@ -91,11 +91,71 @@ export async function postInstall() {
 
 ## Recipe metadata
 
+Some information about the recipe are store in the `schema.json` file.
+
 ### name
+
+The recipe name.
 
 ### main js file
 
+The `main` property must contain the relative path to the main JS file (containing the default function).
+
 ### properties: ask the user questions
+
+In order to let the user have some choice about the recipe execution, you can add inqueries in the `properties` array.
+
+In order to know what is available, check the [cuistoschema.schema.json](https://github.com/lazybobcat/cuisto/blob/main/cuistoschema.schema.json) schema.
+
+Example:
+```json
+{
+    //...
+    "properties": {
+        "projectName": {
+            "type": "string",
+            "description": "What is the name of the project?",
+            "required": true
+        },
+        "reviewers": {
+            "type": "choice",
+            "multiple": true,
+            "default": [""],
+            "description": "Who are the merge request reviewers?",
+            "choices": [
+                {
+                    "name": "John Doe",
+                    "value": "@john.doe"
+                },
+                {
+                    "name": "Jane Smith",
+                    "value": "@jane.smith"
+                }
+            ]
+        },
+        "pet": {
+            "type": "choice",
+            "multiple": false,
+            "default": "cat,
+            "description": "What's your favorite kind of pet?",
+            "choices": [
+                {
+                    "name": "Cats, of course",
+                    "value": "cat"
+                },
+                {
+                    "name": "Dogs are way superior",
+                    "value": "dog"
+                },
+                {
+                    "name": "Birds will inherit the eath",
+                    "value": "bird"
+                }
+            ]
+        }
+    }
+}
+```
 
 ## Test run your recipe
 
